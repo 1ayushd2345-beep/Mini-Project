@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIT-WPU Ph.D. Research Portal | Scholara</title>
+<style>
+:root{
+  --bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#758096;--line:#e7ebf2;
+  --nav:#111b32;--nav2:#1a2846;--blue:#526df5;--blue2:#e9edff;--teal:#19a98b;
+  --amber:#e7a33e;--red:#e36d79;--purple:#8c72e8;--shadow:0 12px 35px rgba(26,39,70,.06);
+  --radius:18px
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{background:linear-gradient(165deg,var(--nav),#10172a 75%);color:#dce4f6;padding:26px 16px;display:flex;flex-direction:column;gap:26px;min-height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:0 10px}.brandmark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#8192ff,#4e65ec);display:grid;place-items:center;color:white;font-size:20px;font-weight:800;box-shadow:0 8px 20px #526df544}.brand strong{display:block;color:white;font-size:17px;letter-spacing:.2px}.brand small{color:#8f9bb7;font-size:10px;letter-spacing:1.8px;text-transform:uppercase}
+.navlabel{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#73809e;padding:0 13px;margin:2px 0 8px}
+.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;color:#aab6d0;background:transparent;text-align:left;border-radius:12px;padding:12px 13px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button .ico{width:20px;text-align:center;font-size:17px}.nav button:hover{background:#ffffff0c;color:#fff}.nav button.active{background:linear-gradient(90deg,#526df5,#6579f3);color:#fff;box-shadow:0 8px 18px #526df52b}
+.side-bottom{margin-top:auto}.helpbox{background:#ffffff0b;border:1px solid #ffffff12;border-radius:15px;padding:16px}.helpbox strong{font-size:12px;color:#fff}.helpbox p{font-size:11px;color:#9ca9c2;line-height:1.6;margin:7px 0 12px}.helpbox button{background:#ffffff14;border:1px solid #ffffff19;color:#fff;border-radius:9px;padding:9px 10px;font-size:11px;width:100%}
+.main{min-width:0}.topbar{height:78px;padding:0 36px;background:#ffffffc9;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:700}.topright{display:flex;align-items:center;gap:16px}.search{display:flex;align-items:center;gap:9px;background:#f6f8fc;border:1px solid var(--line);padding:10px 13px;border-radius:11px;width:240px}.search input{border:0;background:transparent;outline:none;width:100%;font-size:12px;color:var(--ink)}.iconbtn{position:relative;width:39px;height:39px;border:1px solid var(--line);background:white;border-radius:12px;color:#5d6880;font-size:17px}.dot{position:absolute;width:7px;height:7px;background:#f16d7a;border:2px solid white;border-radius:50%;right:8px;top:7px}.avatar{height:38px;width:38px;border-radius:50%;background:#dfe5ff;color:#465ed6;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid white;box-shadow:0 0 0 1px var(--line)}
+.content{padding:30px 36px 40px;max-width:1600px;margin:auto}.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:25px}.eyebrow{color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:800;margin-bottom:9px}.pagehead h1{font-size:28px;letter-spacing:-.9px;margin:0;font-weight:750}.pagehead p{color:var(--muted);font-size:13px;margin:8px 0 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:11px;padding:11px 15px;background:white;color:#43506a;font-size:12px;font-weight:650;box-shadow:0 2px 5px #101a2b05}.btn.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 8px 18px #526df52b}.btn:hover{transform:translateY(-1px)}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#1a2848,#273c6c 65%,#3a4c87);border-radius:20px;padding:22px 26px;color:white;position:relative;overflow:hidden;margin-bottom:23px;box-shadow:0 12px 28px #1a28481b}.banner:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff15;border-radius:50%;right:10%;top:-145px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}.bannertext{position:relative;z-index:1}.banner .tag{display:inline-flex;padding:5px 8px;border-radius:6px;background:#ffffff18;color:#d7e0ff;font-size:10px;letter-spacing:.7px;text-transform:uppercase}.banner h2{font-size:19px;margin:10px 0 6px;letter-spacing:-.3px}.banner p{font-size:12px;color:#c3cde3;margin:0}.banner .btn{position:relative;z-index:1;white-space:nowrap;background:white;color:#25365b;border:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.kpi{padding:19px 20px;min-height:132px}.kpihead{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:650}.kpiicon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px}.ib{background:#edf0ff;color:#596ff1}.ig{background:#e5f8f2;color:#159d7d}.ia{background:#fff4e3;color:#cf8c25}.ir{background:#ffebef;color:#d75d72}.kpinum{font-size:29px;font-weight:760;letter-spacing:-1.1px;margin-top:13px}.kpisub{font-size:10px;color:var(--muted);margin-top:5px}.up{color:#159d7d;font-weight:750}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;margin-bottom:22px}.panel{padding:22px}.panelhead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.panelhead h3{font-size:14px;margin:0;font-weight:750}.panelhead p{font-size:11px;color:var(--muted);margin:6px 0 0}.select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:white;color:#5d6880;font-size:11px;outline:none}.chartarea{height:230px;position:relative}.chartarea canvas{width:100%;height:100%;display:block}.chart-tooltip{position:absolute;z-index:8;display:none;min-width:170px;max-width:230px;padding:12px 14px;border:1px solid #e2e7ff;border-radius:13px;background:linear-gradient(135deg,#ffffff 0%,#f5f7ff 100%);box-shadow:0 14px 34px #23366a26;pointer-events:none;transform:translate(10px,-50%);font-family:system-ui,sans-serif}.chart-tooltip .tip-name{font-size:12px;font-weight:800;color:#202c49;line-height:1.35;margin-bottom:6px}.chart-tooltip .tip-id{display:inline-flex;align-items:center;padding:4px 7px;border-radius:7px;background:#e9edff;color:#4d62d9;font-size:10px;font-weight:800;letter-spacing:.25px}.chart-tooltip .tip-progress{float:right;font-size:11px;font-weight:800;color:#16866c;padding-top:3px}.chartarea canvas{cursor:crosshair}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:10px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.stage-list{display:flex;flex-direction:column;gap:19px}.stage-row{display:grid;grid-template-columns:115px minmax(60px,1fr) 38px;align-items:center;gap:12px;font-size:11px}.stage-name{color:#5b667e}.track{height:7px;border-radius:20px;background:#f0f2f7;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#536df5,#8b9aff)}.stage-val{text-align:right;color:#39455d;font-weight:750}
+.tablepanel{padding:0;overflow:hidden;margin-bottom:22px}.tabletop{padding:22px 22px 16px;display:flex;justify-content:space-between;gap:15px;align-items:center}.tabletop h3{font-size:14px;margin:0}.tabletop p{font-size:11px;color:var(--muted);margin:6px 0 0}.tablefilters{display:flex;gap:8px;flex-wrap:wrap}.tablefilters input{border:1px solid var(--line);border-radius:9px;padding:9px 11px;outline:none;font-size:11px;width:170px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}thead{background:#fafbfe}th{text-align:left;color:#8a93a6;text-transform:uppercase;letter-spacing:.8px;font-size:9px;font-weight:800;padding:13px 20px;border-top:1px solid #f0f2f7;border-bottom:1px solid #f0f2f7}td{padding:15px 20px;border-bottom:1px solid #f0f2f7;font-size:11px;color:#59657d}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcff}.student{display:flex;align-items:center;gap:10px;min-width:170px}.miniavatar{height:33px;width:33px;display:grid;place-items:center;border-radius:11px;background:#edf0ff;color:#5268df;font-weight:800;font-size:10px}.student b{display:block;color:#25314a;font-size:11px}.student small{display:block;color:#9aa2b2;font-size:10px;margin-top:4px}.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border-radius:7px;font-size:9px;font-weight:750;white-space:nowrap}.pill:before{content:"";height:5px;width:5px;border-radius:50%;background:currentColor}.pgreen{background:#e7f8f1;color:#188f70}.pblue{background:#edf0ff;color:#5268df}.pamber{background:#fff4df;color:#bc8122}.pred{background:#ffebef;color:#cb596a}.progresscell{min-width:120px}.progresstop{display:flex;justify-content:space-between;margin-bottom:7px;color:#6f7a90;font-size:10px}.smalltrack{height:5px;border-radius:10px;background:#edf0f5;overflow:hidden}.smalltrack div{height:100%;border-radius:10px;background:#6378f6}.more{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;color:#68738a}
+.bottomgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:20px}.activity{display:flex;flex-direction:column}.activityrow{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0f2f7}.activityrow:last-child{border-bottom:0}.activityicon{height:34px;width:34px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}.activityrow b{display:block;font-size:11px;color:#33405a;margin-bottom:5px}.activityrow p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.activityrow time{margin-left:auto;white-space:nowrap;color:#a1a9b8;font-size:9px}
+.deadline{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2f7}.deadline:last-child{border-bottom:0}.datebox{width:43px;height:46px;border:1px solid var(--line);border-radius:10px;text-align:center;display:grid;align-content:center;flex-shrink:0}.datebox b{font-size:14px;color:#3a4761}.datebox small{font-size:8px;color:#8d96a8;text-transform:uppercase;font-weight:800}.deadtext{flex:1;min-width:0}.deadtext b{font-size:11px;display:block}.deadtext small{font-size:10px;color:var(--muted);display:block;margin-top:5px}.bottomnote{font-size:10px;color:#9aa3b4;text-align:center;padding:24px 0 0}
+.view{display:none}.view.active{display:block}.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.modalback{position:fixed;inset:0;background:#0b142c80;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modalback.show{display:flex}.modal{width:min(560px,100%);background:white;border-radius:20px;box-shadow:0 25px 80px #0c183544;padding:25px;max-height:90vh;overflow:auto}
+.student-name-link{display:block;padding:0;border:0;background:transparent;color:#25314a;font-size:11px;font-weight:800;text-align:left;cursor:pointer}.student-name-link:hover{color:#5268df;text-decoration:underline}.detail-modal{width:min(980px,100%)}.detail-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 20px}.detail-kpi{border:1px solid var(--line);border-radius:12px;padding:12px}.detail-kpi small{display:block;color:var(--muted);font-size:10px}.detail-kpi b{display:block;color:#25314a;font-size:17px;margin-top:5px}.detail-section{margin-top:20px}.detail-section h3{font-size:13px;margin:0 0 10px}.detail-profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.detail-field{background:#f8f9fc;border-radius:10px;padding:11px}.detail-field small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.5px}.detail-field b{display:block;color:#25314a;font-size:11px;margin-top:5px;overflow-wrap:anywhere}.detail-docs{width:100%;min-width:720px}.detail-docs th,.detail-docs td{padding:11px 12px}.detail-file{color:#5268df;font-weight:700;text-decoration:none}.detail-file:hover{text-decoration:underline}@media(max-width:650px){.detail-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-profile{grid-template-columns:repeat(2,minmax(0,1fr))}}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modalhead h2{font-size:18px;margin:0}.close{border:0;background:#f2f4f8;border-radius:9px;width:34px;height:34px;font-size:18px;color:#68738a}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#68738a;font-weight:750}.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;font-size:12px}.field input:focus,.field select:focus{border-color:#8292fa;box-shadow:0 0 0 3px #526df51a}.formactions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.toast{position:fixed;bottom:24px;right:24px;background:#182542;color:white;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;display:none;z-index:70}.toast.show{display:block;animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.mobilemenu{display:none}.notification-list{display:flex;flex-direction:column;gap:10px}.notification{border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:12px}.notification b{font-size:12px}.notification p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+@media(max-width:1100px){.app{grid-template-columns:215px minmax(0,1fr)}.content{padding:25px 22px}.topbar{padding:0 22px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.bottomgrid{grid-template-columns:1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{position:fixed;left:-270px;top:0;bottom:0;width:250px;z-index:40;transition:.25s;box-shadow:20px 0 60px #0b142c30}.sidebar.open{left:0}.mobilemenu{display:inline-block}.topbar{height:66px;padding:0 15px}.search{width:clamp(100px,35vw,210px)}.search input{min-width:0}.content{padding:22px 14px}.pagehead{flex-direction:column}.pagehead h1{font-size:25px}.banner{padding:19px;align-items:flex-start;flex-direction:column}.kpis{gap:10px}.kpi{padding:15px;min-height:120px}.kpinum{font-size:25px}.panel{padding:17px}.tabletop{align-items:flex-start;flex-direction:column;padding:17px}.tablefilters{width:100%}.tablefilters input{flex:1;width:100%}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.avatar{flex-shrink:0}.crumb{display:none}}
+
+/* MIT-WPU branded sign-in experience */
+.app{display:none}.app.authenticated{display:grid}
+.login-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);background:#f5f7fb}
+.login-visual{position:relative;overflow:hidden;padding:48px clamp(28px,5vw,78px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(circle at 82% 18%,#526df566,transparent 28%),linear-gradient(145deg,#101a32 0%,#172849 56%,#304a82 100%)}
+.login-visual:before,.login-visual:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:480px;height:480px;right:-180px;bottom:-180px;box-shadow:0 0 0 35px #ffffff06,0 0 0 75px #ffffff05,0 0 0 120px #ffffff03}
+.login-visual:after{width:270px;height:270px;right:-70px;bottom:-65px}
+.mit-brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}.mit-seal{width:58px;height:58px;flex-shrink:0;border:1px solid #ffffff48;border-radius:16px;display:grid;place-items:center;background:#ffffff12;font-size:15px;font-weight:850;letter-spacing:-.5px;box-shadow:inset 0 1px #ffffff24}.mit-brand strong{display:block;font-size:15px;letter-spacing:.3px}.mit-brand small{display:block;color:#b7c5e3;font-size:10px;letter-spacing:1.5px;margin-top:5px;text-transform:uppercase}
+.login-copy{position:relative;z-index:1;max-width:580px;margin:70px 0}.login-eyebrow{font-size:10px;font-weight:800;letter-spacing:2.2px;color:#b7c5ff;text-transform:uppercase}.login-copy h1{font-size:clamp(34px,4.3vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:20px 0}.login-copy h1 span{color:#9faeff}.login-copy p{font-size:14px;line-height:1.9;color:#c1cce2;max-width:470px}.login-points{display:grid;gap:15px;margin-top:35px}.login-point{display:flex;gap:12px;align-items:center;color:#e0e7f7;font-size:12px}.login-point i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border:1px solid #ffffff24;background:#ffffff0c;border-radius:10px;color:#b6c2ff}.login-foot{position:relative;z-index:1;color:#8999bb;font-size:10px;line-height:1.7}
+.login-panel{display:grid;place-items:center;padding:35px 25px}.login-card{width:min(100%,440px);padding:clamp(25px,4vw,43px);background:#fff;border:1px solid #e6eaf3;border-radius:24px;box-shadow:0 24px 80px #17294d12}.login-card .eyebrow{margin-bottom:10px}.login-card h2{font-size:27px;letter-spacing:-.8px;margin:0}.login-sub{font-size:12px;line-height:1.7;color:#7b8599;margin:10px 0 25px}.role-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:23px}.role-option{border:1px solid #e4e8f1;border-radius:12px;background:#fff;color:#66718a;padding:12px 5px 11px;text-align:center;font-size:10px;font-weight:750;transition:.2s}.role-option span{display:block;font-size:20px;margin-bottom:7px}.role-option.selected{background:#edf0ff;border-color:#7182f6;color:#435bd6;box-shadow:0 0 0 3px #526df510}.login-field{display:block;margin:15px 0}.login-field label{display:block;font-size:11px;font-weight:750;color:#44506a;margin-bottom:8px}.login-field input{width:100%;padding:13px 14px;border:1px solid #e2e7f0;border-radius:11px;background:#fbfcff;color:#202b42;outline:none;font-size:12px}.login-field input:focus{border-color:#7d8bf7;box-shadow:0 0 0 3px #526df515}.login-submit{width:100%;border:0;border-radius:11px;padding:14px;background:linear-gradient(100deg,#526df5,#6a7cf4);color:white;font-size:12px;font-weight:800;box-shadow:0 10px 20px #526df52c;margin-top:8px}.login-submit:hover{transform:translateY(-1px)}.demo-note{margin-top:17px;padding:12px 13px;border:1px solid #e9edff;background:#f7f8ff;border-radius:11px;color:#7b86a3;font-size:10px;line-height:1.7}.login-error{color:#c84e61;font-size:11px;margin-top:10px;display:none}.signout{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 11px;color:#68738a;font-size:11px}
+@media(max-width:850px){.login-screen{grid-template-columns:1fr}.login-visual{min-height:410px;padding:28px}.login-copy{margin:55px 0 35px}.login-copy h1{font-size:38px}.login-points{grid-template-columns:1fr 1fr}.login-foot{display:none}.login-panel{padding:25px 15px}.login-card{max-width:480px}}
+@media(max-width:480px){.login-points{grid-template-columns:1fr}.login-visual{min-height:370px}.mit-seal{width:48px;height:48px}.login-copy h1{font-size:33px}.role-option{font-size:9px}}
+
+</style>
+<style>
+/* Quick approval controls in the document register */
+#documentRows td:last-child { white-space: nowrap; }
+#documentRows .btn.primary { box-shadow: 0 5px 12px rgba(41,182,153,.16); }
+.scholar-folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.scholar-folder{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 5px 18px rgba(28,45,82,.04)}
+.scholar-folder summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#f8f9ff,#fff)}
+.scholar-folder summary::-webkit-details-marker{display:none}.folder-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#edf0ff;color:#526df5;font-size:21px;flex-shrink:0}
+.folder-meta{flex:1;min-width:0}.folder-meta b{display:block;color:#293650;font-size:13px}.folder-meta small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.folder-count{font-size:10px;color:#5368d9;background:#edf0ff;padding:5px 8px;border-radius:20px;font-weight:750;white-space:nowrap}
+.folder-latest{padding:0 16px 12px 70px;color:var(--muted);font-size:10px}.folder-content{padding:0 14px 14px}.folder-doc{border-top:1px solid #edf0f5;padding:12px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.folder-doc b{font-size:11px;color:#34415b;display:block}.folder-doc small{font-size:9px;color:var(--muted);display:block;margin-top:4px}.folder-doc-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.folder-attachments{padding:8px 10px;background:#f8f9fd;border-radius:9px;margin-top:7px;font-size:10px}.folder-attachments a{display:block;margin-top:4px}
+</style>
+<style>
+
+/* Polished, contextual hover details across the portal */
+#portalInfoTooltip {
+  position: fixed; z-index: 100000; display: none; width: max-content; max-width: 290px;
+  padding: 10px 13px; border: 1px solid #dbe4ff; border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff, #f3f6ff); color: #24314f;
+  box-shadow: 0 12px 34px rgba(29, 48, 94, .22);
+  font: 500 12px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  pointer-events: none; overflow-wrap: anywhere; opacity: 0; transform: translateY(5px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+#portalInfoTooltip.show { opacity: 1; transform: translateY(0); }
+#portalInfoTooltip .pit-title { display:block; font-weight:750; font-size:12px; margin-bottom:3px; color:#18264b; }
+#portalInfoTooltip .pit-detail { display:block; color:#52617e; font-weight:450; }
+@media (prefers-reduced-motion: reduce) { #portalInfoTooltip { transition:none; } }
+
+</style>
+</head>
+<body>
+<section class="login-screen" id="loginScreen">
+  <div class="login-visual">
+    <div class="mit-brand"><div class="mit-seal">MIT<br>WPU</div><div><strong>MIT World Peace University</strong><small>Pune · Ph.D. Research Workspace</small></div></div>
+    <div class="login-copy"><div class="login-eyebrow">RESEARCH, ORGANIZED</div><h1>Your Ph.D. journey.<br><span>One clear workspace.</span></h1><p>A refined workspace concept for keeping scholar records, research documentation, milestones, and progress reports together in one place.</p><div class="login-points"><div class="login-point"><i>▤</i>Document tracking & checklist</div><div class="login-point"><i>◷</i>Milestones & progress insights</div><div class="login-point"><i>♙</i>Student and supervisor workspace</div><div class="login-point"><i>↗</i>Reports & pending alerts</div></div></div>
+    <div class="login-foot">MIT-WPU Ph.D. Research Documentation Portal concept<br>Independent educational prototype · Not an official university service</div>
+  </div>
+  <div class="login-panel"><form class="login-card" id="loginForm"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to continue</h2><p class="login-sub">Choose your workspace and enter your demo credentials to explore the portal.</p>
+    <div class="role-options" role="group" aria-label="Choose account type"><button type="button" class="role-option selected" data-role="Student"><span>♙</span>Student</button><button type="button" class="role-option" data-role="Supervisor"><span>◉</span>Supervisor</button><button type="button" class="role-option" data-role="Administrator"><span>▦</span>Admin</button></div>
+    <label class="login-field"><label for="loginEmail" id="loginIdentifierLabel">Student Login ID</label><input id="loginEmail" type="text" placeholder="e.g. PHD101" autocomplete="username" required></label>
+    <label class="login-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
+    <button class="login-submit" type="submit">Sign in securely&nbsp; →</button><div class="login-error" id="loginError">Please enter an email and password to continue.</div>
+    <div class="demo-note"><b>Local demo accounts</b><br><b>Student Login ID:</b> PHD101 / Student123!<br><b>Supervisor:</b> supervisor@mitwpu.demo / Super123!<br><b>Admin:</b> admin@mitwpu.demo / Admin123!<br><span style="display:block;margin-top:8px;color:#9aa3b4">Educational prototype. Change demo passwords and FLASK_SECRET_KEY before deployment. Do not use real student data.</span></div>
+  </form></div>
+</section>
+<div class="app" id="mainApp">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark" style="font-size:11px;letter-spacing:-.5px">MIT<br>WPU</div><div><strong>MIT-WPU</strong><small>Ph.D. Research Portal</small></div></div>
+  <div>
+    <div class="navlabel">WORKSPACE</div>
+    <nav class="nav">
+      <button class="active" data-view="overview"><span class="ico">▦</span>Overview</button>
+      <button data-view="students"><span class="ico">♙</span>Scholars</button>
+      <button data-view="documents"><span class="ico">▤</span>Documents</button>
+      <button data-view="progress"><span class="ico">◷</span>Research progress</button>
+      <button data-view="reports"><span class="ico">▥</span>Reports & analytics</button>
+    </nav>
+  </div>
+  <div>
+    <div class="navlabel">MANAGEMENT</div>
+    <nav class="nav">
+      <button data-view="alerts"><span class="ico">♧</span>Alerts & deadlines <span id="sideAlert" style="margin-left:auto;background:#e56e7d;color:white;padding:3px 6px;border-radius:6px;font-size:9px">0</span></button>
+      <button data-view="settings"><span class="ico">⚙</span>Checklist settings</button>
+    </nav>
+  </div>
+  <div class="side-bottom"><div class="helpbox"><strong>Research, in one place.</strong><p>Keep scholar records, documentation, and progress visible through every stage.</p><button id="helpBtn">How this demo works ↗</button></div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="iconbtn mobilemenu" id="menuBtn">☰</button><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Overview</b></div></div>
+  <div class="topright">
+    <label class="search"><span>⌕</span><input id="globalSearch" placeholder="Search scholars, documents…"></label>
+    <button class="iconbtn" id="notificationBtn" title="Notifications">♧<span class="dot"></span></button>
+    <div class="avatar" id="userAvatar" title="Signed-in demo user">ST</div><div style="display:flex;flex-direction:column;gap:3px;min-width:75px"><b id="userRoleLabel" style="font-size:11px">Student</b><small id="userEmailLabel" style="font-size:9px;color:#8b95a8">Demo account</small></div><button class="signout" id="signOutBtn">Sign out</button>
+  </div>
+</header>
+<div class="content">
+<section class="view active" id="view-overview">
+  <div class="pagehead"><div><div class="eyebrow">RESEARCH ADMINISTRATION · DEMO</div><h1>Good afternoon, Administrator <span style="font-size:24px">✦</span></h1><p>Here’s what’s happening across your Ph.D. research workspace.</p></div><div class="actions"><button class="btn" id="exportBtn">↧ Export data</button><button class="btn primary" id="addStudentBtn">＋ Add scholar</button></div></div>
+  <div class="banner"><div class="bannertext"><span class="tag">Your research workspace</span><h2>Every milestone. Every document. One clear view.</h2><p>Track documentation, surface next steps, and keep research moving forward.</p></div><button class="btn" id="reviewAlertsBtn">Review pending items&nbsp; →</button></div>
+  <div class="kpis">
+    <div class="card kpi"><div class="kpihead">Total scholars <span class="kpiicon ib">♙</span></div><div class="kpinum" id="kpiStudents">0</div><div class="kpisub"><span class="up">●</span> Across active research records</div></div>
+    <div class="card kpi"><div class="kpihead">Documentation completion <span class="kpiicon ig">✓</span></div><div class="kpinum" id="kpiCompletion">0%</div><div class="kpisub">Required checklist items submitted or approved</div></div>
+    <div class="card kpi"><div class="kpihead">Items awaiting action <span class="kpiicon ia">◷</span></div><div class="kpinum" id="kpiPending">0</div><div class="kpisub">Pending items across all scholars</div></div>
+    <div class="card kpi"><div class="kpihead">Overdue items <span class="kpiicon ir">!</span></div><div class="kpinum" id="kpiOverdue">0</div><div class="kpisub">Past the due date entered in the demo</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card panel"><div class="panelhead"><div><h3>Documentation overview</h3><p>Completion across the scholar workspace</p></div><select class="select" id="chartFilter"><option value="all">All departments</option><option>CSE</option><option>ECE</option><option>Mechanical</option></select></div><div class="chartarea"><canvas id="completionChart"></canvas></div><div class="legend"><span><i style="background:#5a70f3"></i>Completion</span><span><i style="background:#e8ecf5"></i>Remaining</span></div></div>
+    <div class="card panel"><div class="panelhead"><div><h3>Progress by research stage</h3><p>Share of required items completed</p></div><span style="font-size:18px;color:#8793ac">↗</span></div><div class="stage-list" id="stageList"></div></div>
+  </div>
+  <div class="card tablepanel"><div class="tabletop"><div><h3>Scholar directory</h3><p>Quick view of documentation status and current milestones</p></div><div class="tablefilters"><input id="studentSearch" placeholder="Search by name or ID…"><select class="select" id="deptFilter"><option value="">All departments</option><option>CSE</option><option>ECE</option><option>Mechanical</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Scholar</th><th>Department</th><th>Current stage</th><th>Completion</th><th>Next review</th><th>Status</th><th></th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+  <div class="bottomgrid">
+    <div class="card panel"><div class="panelhead"><div><h3>Recent activity</h3><p>Latest changes in the demo workspace</p></div><button class="btn" id="viewDocsBtn">View documents</button></div><div class="activity" id="activityList"></div></div>
+    <div class="card panel"><div class="panelhead"><div><h3>Upcoming deadlines</h3><p>Due dates entered in the checklist</p></div><button class="btn" id="viewAlertsBtn">View all</button></div><div id="deadlineList"></div></div>
+  </div>
+  <div class="bottomnote">MIT-WPU Ph.D. Research Portal · Educational prototype · Not an official university service</div>
+</section>
+<section class="view" id="view-students">
+ <div class="pagehead"><div><div class="eyebrow">WORKSPACE</div><h1>Scholar directory</h1><p>View scholar profiles, uploaded work, research titles, and milestones. Scholar creation is managed by administrators.</p></div><button class="btn primary" id="addStudentBtn2">＋ Add scholar</button></div>
+ <div class="card tablepanel"><div class="tabletop"><div><h3>All scholars</h3><p>Search and filter the current demo records.</p></div><div class="tablefilters"><input id="studentSearch2" placeholder="Search scholars…"><select class="select" id="deptFilter2"><option value="">All departments</option><option>CSE</option><option>ECE</option><option>Mechanical</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Scholar</th><th>Department</th><th>Supervisor</th><th>Current stage</th><th>Completion</th><th>Next review</th><th></th></tr></thead><tbody id="studentRows2"></tbody></table></div></div>
+</section>
+<section class="view" id="view-documents">
+ <div class="pagehead"><div><div class="eyebrow">DOCUMENT CONTROL</div><h1>Document register</h1><p>Track checklist items and update their status. Requirements are configurable.</p></div><button class="btn" id="exportDocsBtn">↧ Export register</button></div>
+ <div class="card tablepanel"><div class="tabletop"><div><h3>Tracked documentation</h3><p>Update statuses using the action menu.</p></div><div class="tablefilters"><input id="docSearch" placeholder="Search document or scholar…"><select class="select" id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Submitted</option><option>Approved</option><option>Not Required</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Document</th><th>Scholar</th><th>Stage</th><th>Due date</th><th>Status</th><th>Required</th><th>File</th><th>Action</th></tr></thead><tbody id="documentRows"></tbody></table></div></div><div id="scholarFolders" class="scholar-folders" style="display:none"></div>
+</section>
+<section class="view" id="view-progress">
+ <div class="pagehead"><div><div class="eyebrow">MILESTONES</div><h1>Research progress</h1><p>Explore completion and milestone readiness across the sample records.</p></div><button class="btn" id="progressExport">↧ Export progress</button></div>
+ <div class="kpis" id="progressKpis"></div><div class="grid2"><div class="card panel"><div class="panelhead"><div><h3>Scholar completion</h3><p>Share of required checklist items complete</p></div></div><div class="chartarea"><canvas id="progressChart"></canvas></div></div><div class="card panel"><div class="panelhead"><div><h3>Stage summary</h3><p>Completion across configurable document stages</p></div></div><div class="stage-list" id="stageList2"></div></div></div>
+</section>
+<section class="view" id="view-reports">
+ <div class="pagehead"><div><div class="eyebrow">INSIGHTS</div><h1>Reports & analytics</h1><p>Generate shareable summaries from the current demo data.</p></div><button class="btn primary" id="generateReportBtn">Generate system report</button></div>
+ <div class="kpis"><div class="card kpi"><div class="kpihead">Scholar records <span class="kpiicon ib">♙</span></div><div class="kpinum" id="rStudents">0</div><div class="kpisub">Currently in workspace</div></div><div class="card kpi"><div class="kpihead">Average completion <span class="kpiicon ig">✓</span></div><div class="kpinum" id="rCompletion">0%</div><div class="kpisub">Across all sample scholars</div></div><div class="card kpi"><div class="kpihead">Pending documents <span class="kpiicon ia">◷</span></div><div class="kpinum" id="rPending">0</div><div class="kpisub">Required items awaiting action</div></div><div class="card kpi"><div class="kpihead">Checklist items <span class="kpiicon ib">▤</span></div><div class="kpinum" id="rChecklist">0</div><div class="kpisub">Configurable template items</div></div></div>
+ <div class="card panel"><div class="panelhead"><div><h3>Report center</h3><p>Download CSV summaries or generate a system report.</p></div></div><div class="actions"><button class="btn primary" id="downloadSummary">Download scholar summary CSV</button><button class="btn" id="downloadPending">Download pending items CSV</button><button class="btn" id="downloadChecklist">Download checklist CSV</button></div><div id="reportPreview" style="margin-top:22px"></div></div>
+</section>
+<section class="view" id="view-alerts">
+ <div class="pagehead"><div><div class="eyebrow">ACTION CENTER</div><h1>Alerts & deadlines</h1><p>See pending documents and overdue items that may need attention.</p></div><button class="btn" id="alertsExport">↧ Export alerts</button></div>
+ <div class="card panel" id="staffNotifications" style="margin-bottom:18px;display:none"><div class="panelhead"><div><h3>Messages from your supervisor / administration</h3><p>Files attached to your work will appear here.</p></div></div><div id="staffNotificationRows" class="notification-list"></div></div>
+ <div class="card tablepanel"><div class="tabletop"><div><h3>Items requiring attention</h3><p>Blank due dates are not treated as overdue.</p></div><div class="tablefilters"><input id="alertSearch" placeholder="Search alerts…"><select class="select" id="alertType"><option value="">All alert types</option><option>OVERDUE</option><option>Due today</option><option>Pending</option><option>Due date not set</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Document</th><th>Scholar</th><th>Stage</th><th>Due date</th><th>Alert</th><th>Action</th></tr></thead><tbody id="alertRows"></tbody></table></div></div>
+</section>
+<section class="view" id="view-settings">
+ <div class="pagehead"><div><div class="eyebrow">CONFIGURATION</div><h1>Checklist settings</h1><p>Define which document items appear in this prototype. These are examples, not official university requirements.</p></div><button class="btn primary" id="addChecklistBtn">＋ Add checklist item</button></div>
+ <div class="card tablepanel"><div class="tabletop"><div><h3>Document checklist template</h3><p>Mark an item required or optional and choose its stage.</p></div><button class="btn" id="checklistExport">↧ Export checklist</button></div><div class="tablewrap"><table><thead><tr><th>Code</th><th>Document name</th><th>Stage</th><th>Required</th><th></th></tr></thead><tbody id="checklistRows"></tbody></table></div></div>
+ <div class="card panel" id="adminLoginManagement" style="margin-top:18px;display:none"><div class="panelhead"><div><h3>Student login management</h3><p>Assign or reset a scholar's Login ID and password. Share credentials securely with that student.</p></div></div><form id="studentLoginForm"><div class="formgrid"><div class="field"><label>Scholar *</label><select name="student_id" id="credentialStudentSelect" required><option value="">Choose a scholar</option></select></div><div class="field"><label>Student Login ID *</label><input name="login_id" required placeholder="e.g. PHD410"></div><div class="field full"><label>Temporary password * (minimum 8 characters)</label><input name="password" type="password" minlength="8" required placeholder="Set a password for the student"></div></div><div class="formactions"><button class="btn primary" type="submit">Assign / reset login</button></div><p id="credentialMessage" style="font-size:11px;color:var(--muted);margin-top:12px"></p></form><div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Scholar</th><th>Student ID</th><th>Login ID</th><th>Account</th></tr></thead><tbody id="studentLoginRows"></tbody></table></div></div>
+ <div class="card panel" style="margin-top:18px"><h3 style="font-size:14px;margin:0 0 8px">Prototype data & privacy</h3><p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0">Scholar profiles, student login IDs, password hashes, and document statuses are stored in a local SQLite database. Server-side role checks restrict students to their own records, supervisors to assigned scholars, and administrators to all scholars. This prototype has not undergone a professional security audit and does not provide production-grade encrypted document storage or a complete audit trail. Do not enter confidential student records.</p></div>
+</section>
+</div>
+</main>
+</div>
+
+<div class="modalback" id="studentModal"><div class="modal"><div class="modalhead"><h2 id="studentModalTitle">Add a scholar</h2><button class="close" data-close="studentModal">×</button></div><form id="studentForm"><input type="hidden" name="original_id" value=""><div class="formgrid">
+ <div class="field"><label>Student ID *</label><input name="id" required placeholder="e.g. PHD104"></div>
+ <div class="field"><label>Full name *</label><input name="name" required placeholder="Scholar name"></div>
+ <div class="field"><label>Department *</label><select name="department" required><option value="CSE">CSE</option><option value="ECE">ECE</option><option value="Mechanical">Mechanical</option><option value="Other">Other</option></select></div>
+ <div class="field"><label>Supervisor</label><input name="supervisor" placeholder="Supervisor name"></div>
+ <div class="field full"><label>Research title</label><input name="title" placeholder="Working research title"></div>
+ <div class="field"><label>Current stage</label><select name="stage"><option>Admission</option><option>Coursework</option><option>Research registration</option><option>Progress monitoring</option><option>Presynopsis</option><option>Thesis</option><option>Defense</option></select></div>
+ <div class="field"><label>Next review date</label><input type="date" name="review"></div>
+</div><div class="formactions"><button type="button" class="btn" data-close="studentModal">Cancel</button><button class="btn primary" id="saveStudentButton" type="submit">Create scholar</button></div></form></div></div>
+
+<div class="modalback" id="studentDetailsModal"><div class="modal detail-modal"><div class="modalhead"><div><h2 id="studentDetailsTitle">Scholar profile</h2><p id="studentDetailsSubtitle" style="margin:5px 0 0;color:var(--muted);font-size:11px">Profile, uploaded work and completion</p></div><button class="close" data-close="studentDetailsModal">×</button></div><div id="studentDetailsContent"></div><div class="detail-section" id="staffAttachmentSection" style="display:none"><h3>Attach a document for this scholar</h3><p style="font-size:11px;color:var(--muted);margin:0 0 12px">This is separate from the scholar-uploaded file, so it will not overwrite the student's submission.</p><form id="staffAttachmentForm"><input type="hidden" name="student_id"><div class="formgrid"><div class="field"><label>Related work / document *</label><select name="code" id="staffAttachmentCode" required></select></div><div class="field"><label>Choose file (PDF, images, Office docs, text/CSV · max 10 MB) *</label><input type="file" name="document" id="staffAttachmentFile" accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.rtf,application/pdf,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx,text/plain,text/csv" required></div></div><div class="formactions"><button class="btn primary" type="submit">Attach file and notify scholar</button></div></form></div><div class="formactions"><button type="button" class="btn" data-close="studentDetailsModal">Close</button></div></div></div>
+
+<div class="modalback" id="docModal"><div class="modal"><div class="modalhead"><h2>Update document</h2><button class="close" data-close="docModal">×</button></div><form id="docForm"><input type="hidden" name="key"><div id="docModalTitle" style="font-size:12px;color:var(--muted);margin:-8px 0 18px"></div><div class="formgrid">
+ <div class="field"><label>Status</label><select name="status"><option>Pending</option><option>Submitted</option><option>Approved</option><option>Not Required</option></select></div>
+ <div class="field"><label>Due date</label><input name="due" type="date"></div>
+ <div class="field"><label>Submitted date</label><input name="submitted" type="date"></div>
+ <div class="field"><label>File reference (optional)</label><input name="file" placeholder="Uploaded file link or shared-drive path"></div>
+ <div class="field full"><label>Upload document (PDF, images, Office docs, text/CSV · max 10 MB)</label><input id="documentUpload" name="documentUpload" type="file" accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.rtf,application/pdf,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx,text/plain,text/csv"></div>
+ <div class="field full"><label>Remarks</label><input name="remarks" placeholder="Short note"></div>
+</div><div class="formactions"><button type="button" class="btn" data-close="docModal">Cancel</button><button class="btn primary" type="submit">Save changes</button></div></form></div></div>
+
+<div class="modalback" id="checkModal"><div class="modal"><div class="modalhead"><h2>Add checklist item</h2><button class="close" data-close="checkModal">×</button></div><form id="checkForm"><div class="formgrid">
+ <div class="field"><label>Document code *</label><input name="code" required placeholder="DOC13"></div>
+ <div class="field"><label>Stage *</label><input name="stage" required placeholder="e.g. Thesis"></div>
+ <div class="field full"><label>Document name *</label><input name="name" required placeholder="Configurable checklist item"></div>
+ <div class="field"><label>Required for demo calculation?</label><select name="required"><option value="true">Required</option><option value="false">Optional</option></select></div>
+</div><div class="formactions"><button type="button" class="btn" data-close="checkModal">Cancel</button><button class="btn primary" type="submit">Add item</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const defaultChecklist=[
+{code:"DOC01",name:"PET result record",stage:"Admission",required:true},
+{code:"DOC02",name:"Department interview result",stage:"Admission",required:true},
+{code:"DOC03",name:"Supervisor allocation record",stage:"Research registration",required:true},
+{code:"DOC04",name:"Coursework completion record",stage:"Coursework",required:true},
+{code:"DOC05",name:"Coursework examination result",stage:"Coursework",required:true},
+{code:"DOC06",name:"Research title approval record",stage:"Research registration",required:true},
+{code:"DOC07",name:"Registration letter",stage:"Research registration",required:true},
+{code:"DOC08",name:"Progress seminar report",stage:"Progress monitoring",required:true},
+{code:"DOC09",name:"Publication evidence",stage:"Progress monitoring",required:true},
+{code:"DOC10",name:"Presynopsis approval record",stage:"Presynopsis",required:true},
+{code:"DOC11",name:"Thesis submission record",stage:"Thesis",required:true},
+{code:"DOC12",name:"Reviewer comments and compliance report",stage:"Thesis",required:true}
+];
+const defaultStudents=[
+{id:"PHD101",name:"Aarav Sharma",department:"CSE",supervisor:"Dr. Example A",title:"Sample topic in data analytics",stage:"Progress monitoring",review:"2027-02-01"},
+{id:"PHD102",name:"Diya Patel",department:"ECE",supervisor:"Dr. Example B",title:"Sample topic in signal processing",stage:"Coursework",review:"2027-01-10"},
+{id:"PHD103",name:"Kabir Verma",department:"Mechanical",supervisor:"Dr. Example C",title:"Sample topic in materials",stage:"Presynopsis",review:"2027-03-15"}
+];
+const seedStatuses={
+PHD101:["Approved","Approved","Approved","Approved","Approved","Approved","Approved","Submitted","Pending","Pending","Pending","Pending"],
+PHD102:["Submitted","Pending","Pending","Pending","Pending","Pending","Pending","Pending","Pending","Pending","Pending","Pending"],
+PHD103:["Approved","Approved","Approved","Approved","Approved","Approved","Approved","Approved","Submitted","Submitted","Pending","Pending"]
+};
+const load=(key,fallback)=>{try{let v=localStorage.getItem("scholara_"+key);return v?JSON.parse(v):fallback}catch(e){return fallback}};
+let checklist=load("checklist",defaultChecklist), students=load("students",defaultStudents), docs=load("docs",null), attachments=[], activity=load("activity",[
+{icon:"✓",tone:"ig",title:"Progress record reviewed",text:"A sample progress report was marked submitted.",time:"Demo"},
+{icon:"▤",tone:"ib",title:"Checklist workspace initialized",text:"Configurable example document items are available.",time:"Demo"},
+{icon:"◷",tone:"ia",title:"Pending tasks identified",text:"Open items are surfaced in the action center.",time:"Demo"}
+]);
+if(!docs){docs=[];students.forEach(s=>(checklist.forEach((c,i)=>docs.push({key:s.id+"_"+c.code,studentId:s.id,code:c.code,status:(seedStatuses[s.id]||[])[i]||"Pending",due:"",submitted:"",file:"",remarks:""}))));}
+const save=()=>{localStorage.setItem("scholara_checklist",JSON.stringify(checklist));localStorage.setItem("scholara_students",JSON.stringify(students));localStorage.setItem("scholara_docs",JSON.stringify(docs));localStorage.setItem("scholara_activity",JSON.stringify(activity))};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const student=id=>students.find(s=>s.id===id);
+const item=code=>checklist.find(c=>c.code===code);
+const statusClass=s=>s==="Approved"?"pgreen":s==="Submitted"?"pblue":s==="Pending"?"pamber":"";
+const initials=name=>String(name||"?").split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+const completed=d=>["Submitted","Approved"].includes(d.status);
+function summary(s){let list=docs.filter(d=>d.studentId===s.id).filter(d=>{let c=item(d.code);return c&&c.required&&d.status!=="Not Required"});let n=list.length,done=list.filter(completed).length,pending=list.filter(d=>d.status==="Pending").length;return {done,n,pending,pct:n?Math.round(done/n*100):100}}
+function alerts(){return docs.filter(d=>d.status==="Pending"&&item(d.code)?.required).map(d=>{let overdue=d.due&&new Date(d.due+"T00:00:00")<new Date(new Date().toDateString());let dueToday=d.due===new Date().toISOString().slice(0,10);return {...d,alert:overdue?"OVERDUE":dueToday?"Due today":d.due?"Pending":"Due date not set"}})}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2700)}
+function addActivity(title,text,icon="✓",tone="ig"){activity.unshift({title,text,icon,tone,time:"Just now"});activity=activity.slice(0,8)}
+function download(name,content,type="text/csv;charset=utf-8"){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function csv(rows){if(!rows.length)return "";let keys=Object.keys(rows[0]);return [keys.join(","),...rows.map(r=>keys.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n")}
+function exportStudents(){download("scholara_scholar_summary.csv",csv(students.map(s=>({...s,...summary(s)}))))}
+function exportDocs(){download("scholara_document_register.csv",csv(docs.map(d=>({...d,studentName:student(d.studentId)?.name||"",documentName:item(d.code)?.name||"",stage:item(d.code)?.stage||"",required:item(d.code)?.required??false}))))}
+function exportAlerts(){download("scholara_pending_alerts.csv",csv(alerts().map(d=>({...d,studentName:student(d.studentId)?.name||"",documentName:item(d.code)?.name||"",stage:item(d.code)?.stage||""}))))}
+function render(){
+  const sums=students.map(summary),totalRequired=sums.reduce((a,s)=>a+s.n,0),totalDone=sums.reduce((a,s)=>a+s.done,0),pending=alerts(),overdue=pending.filter(a=>a.alert==="OVERDUE").length;
+  document.getElementById("kpiStudents").textContent=students.length;
+  document.getElementById("kpiCompletion").textContent=(totalRequired?Math.round(totalDone/totalRequired*100):0)+"%";
+  document.getElementById("kpiPending").textContent=pending.length;
+  document.getElementById("kpiOverdue").textContent=overdue;
+  document.getElementById("sideAlert").textContent=pending.length;
+  ["rStudents"].forEach(id=>document.getElementById(id).textContent=students.length);
+  document.getElementById("rCompletion").textContent=(sums.length?Math.round(sums.reduce((a,s)=>a+s.pct,0)/sums.length):0)+"%";
+  document.getElementById("rPending").textContent=pending.length;document.getElementById("rChecklist").textContent=checklist.length;
+  document.getElementById("progressKpis").innerHTML=`<div class="card kpi"><div class="kpihead">Scholars <span class="kpiicon ib">♙</span></div><div class="kpinum">${students.length}</div><div class="kpisub">Sample records</div></div><div class="card kpi"><div class="kpihead">Average completion <span class="kpiicon ig">✓</span></div><div class="kpinum">${sums.length?Math.round(sums.reduce((a,s)=>a+s.pct,0)/sums.length):0}%</div><div class="kpisub">Across current records</div></div><div class="card kpi"><div class="kpihead">Pending items <span class="kpiicon ia">◷</span></div><div class="kpinum">${pending.length}</div><div class="kpisub">Require attention</div></div><div class="card kpi"><div class="kpihead">Stages <span class="kpiicon ib">▤</span></div><div class="kpinum">${new Set(checklist.map(c=>c.stage)).size}</div><div class="kpisub">Configured stages</div></div>`;
+  renderStudents("studentRows",document.getElementById("studentSearch")?.value||"",document.getElementById("deptFilter")?.value||"");
+  renderStudents("studentRows2",document.getElementById("studentSearch2")?.value||"",document.getElementById("deptFilter2")?.value||"");
+  renderDocs();renderAlerts();renderChecklist();renderStages("stageList");renderStages("stageList2");renderActivity();renderDeadlines();drawCharts();renderReportPreview();
+}
+function renderStudents(target,query="",dept=""){let body=document.getElementById(target);if(!body)return;let rows=students.filter(s=>(!dept||s.department===dept)&&[s.name,s.id,s.department,s.supervisor].join(" ").toLowerCase().includes(query.toLowerCase()));body.innerHTML=rows.map(s=>{let z=summary(s);return `<tr><td><div class="student"><div class="miniavatar">${esc(initials(s.name))}</div><div><button type="button" class="student-name-link" onclick="openStudentDetails('${esc(s.id)}')">${esc(s.name)}</button><small>${esc(s.id)} · View full profile</small></div></div></td><td>${esc(s.department)}</td>${target==="studentRows2"?`<td>${esc(s.supervisor||"—")}</td>`:""}<td>${esc(s.stage)}</td><td class="progresscell"><div class="progresstop"><span>${z.done} of ${z.n}</span><b>${z.pct}%</b></div><div class="smalltrack"><div style="width:${z.pct}%"></div></div></td><td>${esc(s.review||"Not set")}</td>${target==="studentRows"?`<td><span class="pill ${z.pct===100?"pgreen":z.pct>=50?"pblue":"pamber"}">${z.pct===100?"On track":z.pct>=50?"In progress":"Needs attention"}</span></td>`:""}<td><div style="display:flex;gap:6px;align-items:center"><button class="btn" style="padding:7px 9px" onclick="editStudent('${esc(s.id)}')">Edit</button><button class="more" title="View documents" onclick="openStudentDocs('${esc(s.id)}')">···</button></div></td></tr>`}).join("")||`<tr><td colspan="7" class="empty">No scholars match your search.</td></tr>`}
+function renderDocs(){
+ let q=(document.getElementById("docSearch")?.value||"").toLowerCase(),st=document.getElementById("statusFilter")?.value||"";
+ let role=document.getElementById("userRoleLabel")?.textContent||"",canApprove=role==="Administrator"||role==="Supervisor",staffView=canApprove;
+ let matches=d=>{let s=student(d.studentId),c=item(d.code);return c&&(!st||d.status===st)&&[d.studentId,s?.name,c.name,c.stage].join(" ").toLowerCase().includes(q)};
+ let rows=docs.filter(matches),table=document.getElementById("documentRows").closest(".tablewrap"),folders=document.getElementById("scholarFolders");
+ table.style.display=staffView?"none":"";folders.style.display=staffView?"grid":"none";
+ if(staffView){
+   const scholarMatches=students.filter(s=>[s.id,s.name,s.department,s.supervisor].join(" ").toLowerCase().includes(q));
+   const grouped=scholarMatches.map(s=>({s,items:rows.filter(d=>d.studentId===s.id)})).filter(g=>g.items.length);
+   folders.innerHTML=grouped.map(({s,items})=>{
+     const files=attachments.filter(a=>a.studentId===s.id);
+     const timeline=[...items.map(d=>({date:d.updated_at||d.submitted||"",label:(item(d.code)?.name||d.code)+" · "+d.status})),...files.map(a=>({date:a.created_at||"",label:(item(a.code)?.name||a.code)+" · "+a.original_name}))].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+     const latest=timeline[0];
+     const docHtml=items.map(d=>{const c=item(d.code)||{},attached=files.filter(a=>a.code===d.code);const approveButton=d.status!=="Approved"?`<button class="btn primary" style="padding:6px 8px" onclick="approveDoc('${esc(d.key)}')">✓ Approve</button>`:"";return `<div class="folder-doc"><div><b>${esc(c.name||d.code)}</b><small>${esc(d.code)} · ${esc(c.stage||"—")} · Due: ${esc(d.due||"Not set")}</small><small><span class="pill ${statusClass(d.status)}">${esc(d.status)}</span> · Latest update: ${esc(d.updated_at||d.submitted||"No update recorded")}</small>${d.file?`<small><a href="${esc(d.file)}" target="_blank" rel="noopener">Scholar document ↗</a></small>`:""}${attached.length?`<div class="folder-attachments"><b>Staff attachments</b>${attached.map(a=>`<a href="/uploads/${encodeURIComponent(a.stored_name)}" target="_blank" rel="noopener">${esc(a.original_name)} ↗</a><small>${esc(a.uploaded_by_name)} · ${esc(a.created_at||"")}</small>`).join("")}</div>`:""}</div><div class="folder-doc-actions"><button class="btn" style="padding:6px 8px" onclick="editDoc('${esc(d.key)}')">Update</button>${approveButton}</div></div>`}).join("");
+     return `<details class="scholar-folder"><summary><div class="folder-icon">📁</div><div class="folder-meta"><b>${esc(s.name)}</b><small>${esc(s.id)} · ${esc(s.department)} · ${esc(s.stage)}</small></div><span class="folder-count">${items.length} documents</span></summary><div class="folder-latest">Latest update: ${latest?`${esc(latest.label)} · ${esc(latest.date||"Date unavailable")}`:"No updates yet"}</div><div class="folder-content">${docHtml||'<p class="empty">No documents match the current filters.</p>'}</div></details>`;
+   }).join("")||`<div class="empty" style="grid-column:1/-1">No scholar folders match the current search or status filter.</div>`;
+ }
+ document.getElementById("documentRows").innerHTML=rows.map(d=>{let c=item(d.code),s=student(d.studentId);let approveButton=canApprove&&d.status!=="Approved"?`<button class="btn primary" style="padding:7px 10px;margin-left:5px" title="Approve this submission" onclick="approveDoc('${esc(d.key)}')">✓ Approve</button>`:"";return `<tr><td><div class="student"><div class="miniavatar">▤</div><div><b>${esc(c?.name||d.code)}</b><small>${esc(d.code)}</small></div></div></td><td>${esc(s?.name||d.studentId)}<small style="display:block;color:var(--muted)">${esc(d.studentId)}</small></td><td>${esc(c?.stage||"—")}</td><td>${esc(d.due||"—")}</td><td><span class="pill ${statusClass(d.status)}">${esc(d.status)}</span></td><td>${c?.required?"Required":"Optional"}</td><td>${d.file?`<a href="${esc(d.file)}" target="_blank" rel="noopener">Open file ↗</a>`:"—"}</td><td><button class="btn" style="padding:7px 10px" onclick="editDoc('${esc(d.key)}')">Update</button>${approveButton}</td></tr>`}).join("")||`<tr><td colspan="8" class="empty">No documents match the filters.</td></tr>`;
+}
+async function approveDoc(key){const d=docs.find(x=>x.key===key);if(!d)return;const role=document.getElementById("userRoleLabel")?.textContent||"";if(!["Administrator","Supervisor"].includes(role)){toast("Only supervisors and administrators can approve submissions.");return}if(d.status==="Approved"){toast("This item is already approved.");return}const c=item(d.code),s=student(d.studentId);if(!confirm(`Approve "${c?.name||d.code}" submitted by ${s?.name||d.studentId} (${d.studentId})?`))return;const updated={...d,status:"Approved",submitted:d.submitted||new Date().toISOString().slice(0,10)};try{const response=await fetch("/api/document-update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(updated)});const result=await response.json();if(!response.ok||!result.ok){toast(result.error||"Could not approve this submission.");return}Object.assign(d,updated);addActivity("Submission approved",`${c?.name||d.code} · ${s?.name||d.studentId} (${d.studentId}) approved by ${role}.`,"✓","ig");save();render();toast("Submission approved successfully.")}catch(err){toast("Could not save approval. Check that Flask is running.")}}
+function renderStaffNotifications(){const wrap=document.getElementById('staffNotifications'),list=document.getElementById('staffNotificationRows');if(!wrap||!list)return;const role=document.getElementById('userRoleLabel')?.textContent||'';const mine=attachments.filter(a=>role!=='Student'||a.studentId===students[0]?.id);wrap.style.display=role==='Student'?'block':'none';list.innerHTML=mine.map(a=>{const c=item(a.code)||{};const notice=a.uploaded_by_role==='Supervisor'?`Your supervisor ${esc(a.uploaded_by_name)} attached a file`:`An administrator attached a file`;return `<div class="notification"><div class="kpiicon ib">↥</div><div style="flex:1"><b>${notice}</b><p>${esc(c.name||a.code)} · ${esc(a.original_name)} · ${esc(a.created_at||'')}</p><a class="detail-file" href="/uploads/${encodeURIComponent(a.stored_name)}" target="_blank" rel="noopener">Open file ↗</a></div></div>`}).join('')||'<p style="font-size:11px;color:var(--muted)">No new file attachments from your supervisor or administrator.</p>'}
+function renderAlerts(){let q=(document.getElementById("alertSearch")?.value||"").toLowerCase(),typ=document.getElementById("alertType")?.value||"";let rows=alerts().filter(d=>{let s=student(d.studentId),c=item(d.code);return (!typ||d.alert===typ)&&[s?.name,d.studentId,c?.name,c?.stage,d.alert].join(" ").toLowerCase().includes(q)});document.getElementById("alertRows").innerHTML=rows.map(d=>`<tr><td><b style="color:#303d56">${esc(item(d.code)?.name||d.code)}</b><div style="font-size:9px;color:#9aa3b4;margin-top:4px">${esc(d.code)}</div></td><td>${esc(student(d.studentId)?.name||d.studentId)}</td><td>${esc(item(d.code)?.stage||"—")}</td><td>${esc(d.due||"Not set")}</td><td><span class="pill ${d.alert==="OVERDUE"?"pred":d.alert==="Due today"?"pamber":"pamber"}">${esc(d.alert)}</span></td><td><button class="btn" style="padding:7px 10px" onclick="editDoc('${esc(d.key)}')">Resolve</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No pending alerts found. Nice work!</td></tr>`}
+function renderChecklist(){document.getElementById("checklistRows").innerHTML=checklist.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.name)}</td><td>${esc(c.stage)}</td><td><span class="pill ${c.required?"pblue":"pgreen"}">${c.required?"Required":"Optional"}</span></td><td><button class="btn" style="padding:7px 10px" onclick="toggleRequired('${esc(c.code)}')">${c.required?"Make optional":"Make required"}</button></td></tr>`).join("")}
+function renderStages(target){let el=document.getElementById(target);if(!el)return;let stages=[...new Set(checklist.map(c=>c.stage))];el.innerHTML=stages.map((stage,i)=>{let codes=checklist.filter(c=>c.stage===stage&&c.required).map(c=>c.code),all=docs.filter(d=>codes.includes(d.code)&&d.status!=="Not Required"),done=all.filter(completed).length,pct=all.length?Math.round(done/all.length*100):0;return `<div class="stage-row"><div class="stage-name">${esc(stage)}</div><div class="track"><div class="fill" style="width:${pct}%;background:${["#6077f4","#29b69a","#e6a847","#8c72e8","#e47b8b"][i%5]}"></div></div><div class="stage-val">${pct}%</div></div>`}).join("")||"<div class='empty'>Add checklist stages to view progress.</div>"}
+function renderActivity(){document.getElementById("activityList").innerHTML=activity.slice(0,5).map(a=>`<div class="activityrow"><div class="activityicon ${esc(a.tone)}">${esc(a.icon)}</div><div style="flex:1"><b>${esc(a.title)}</b><p>${esc(a.text)}</p></div><time>${esc(a.time)}</time></div>`).join("")}
+function renderDeadlines(){let rows=alerts().filter(d=>d.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);document.getElementById("deadlineList").innerHTML=rows.map(d=>{let dt=new Date(d.due+"T00:00:00");return `<div class="deadline"><div class="datebox"><b>${dt.getDate()}</b><small>${dt.toLocaleString("en",{month:"short"})}</small></div><div class="deadtext"><b>${esc(item(d.code)?.name||d.code)}</b><small>${esc(student(d.studentId)?.name||d.studentId)} · ${esc(d.alert)}</small></div><button class="more" onclick="editDoc('${esc(d.key)}')">···</button></div>`}).join("")||`<div class="empty">No due dates have been entered for pending items.</div>`}
+function renderReportPreview(){let sums=students.map(s=>({...s,...summary(s)}));document.getElementById("reportPreview").innerHTML=`<div style="font-size:12px;font-weight:750;margin-bottom:10px">Live summary preview</div><div class="tablewrap"><table><thead><tr><th>Scholar</th><th>Department</th><th>Stage</th><th>Completed</th><th>Pending</th><th>Completion</th></tr></thead><tbody>${sums.map(s=>`<tr><td>${esc(s.name)} <small style="color:#9aa3b4">(${esc(s.id)})</small></td><td>${esc(s.department)}</td><td>${esc(s.stage)}</td><td>${s.done}/${s.n}</td><td>${s.pending}</td><td>${s.pct}%</td></tr>`).join("")}</tbody></table></div>`}
+function ensureChartTooltip(canvas){let area=canvas.parentElement;if(!area)return null;let tip=area.querySelector('.chart-tooltip');if(!tip){tip=document.createElement('div');tip.className='chart-tooltip';tip.setAttribute('aria-hidden','true');area.appendChild(tip)}if(!canvas.dataset.hoverBound){canvas.dataset.hoverBound='1';canvas.addEventListener('mousemove',ev=>{let box=canvas.getBoundingClientRect(),x=ev.clientX-box.left,y=ev.clientY-box.top;let hit=(canvas.__barHits||[]).find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);let tooltip=ensureChartTooltip(canvas);if(!tooltip)return;if(!hit){tooltip.style.display='none';canvas.style.cursor='crosshair';return}tooltip.innerHTML=`<div class="tip-name">${esc(hit.name)}</div><span class="tip-id">${esc(hit.id)}</span><span class="tip-progress">${hit.pct}% complete</span>`;tooltip.style.display='block';canvas.style.cursor='pointer';let areaRect=canvas.parentElement.getBoundingClientRect(),tx=canvas.offsetLeft+x+12,ty=canvas.offsetTop+y;let maxX=areaRect.width-tooltip.offsetWidth-8;tooltip.style.left=Math.max(4,Math.min(tx,maxX))+'px';tooltip.style.top=Math.max(tooltip.offsetHeight/2+4,Math.min(ty,areaRect.height-tooltip.offsetHeight/2-4))+'px'});canvas.addEventListener('mouseleave',()=>{let tooltip=canvas.parentElement?.querySelector('.chart-tooltip');if(tooltip)tooltip.style.display='none';canvas.style.cursor='crosshair'})}return tip}
+function drawOne(canvasId,filter="all"){let canvas=document.getElementById(canvasId);if(!canvas||!canvas.offsetParent)return;let rect=canvas.getBoundingClientRect(),w=Math.max(280,rect.width),h=230,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;let ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let ss=students.filter(s=>filter==="all"||s.department===filter),m=42,r=12,base=h-32,plotH=h-55,plotW=w-m-r;canvas.__barHits=[];ensureChartTooltip(canvas);
+ctx.font="10px system-ui";ctx.textAlign="right";ctx.textBaseline="middle";
+for(let i=0;i<=4;i++){let y=base-plotH*i/4;ctx.strokeStyle="#edf0f6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(m,y);ctx.lineTo(w-r,y);ctx.stroke();ctx.fillStyle="#98a1b2";ctx.fillText(i*25+"%",m-9,y)}
+let bw=Math.min(46,plotW/Math.max(ss.length,1)*.48),gap=plotW/Math.max(ss.length,1);
+ss.forEach((s,i)=>{let z=summary(s),x=m+gap*i+(gap-bw)/2,barH=plotH*z.pct/100,barY=base-barH;ctx.fillStyle="#e9edf5";roundRect(ctx,x,base-plotH,bw,plotH,7);ctx.fill();ctx.fillStyle="#5d73f4";roundRect(ctx,x,barY,bw,barH,7);ctx.fill();ctx.fillStyle="#6d7890";ctx.textAlign="center";ctx.textBaseline="top";ctx.fillText(s.id,x+bw/2,base+9);ctx.fillStyle="#35415b";ctx.font="bold 10px system-ui";ctx.fillText(z.pct+"%",x+bw/2,base-barH-15);ctx.font="10px system-ui";canvas.__barHits.push({x,y:barY,w:bw,h:Math.max(barH,2),name:s.name||'Scholar',id:s.id||'N/A',pct:z.pct})})
+}
+function roundRect(ctx,x,y,w,h,r){let rr=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath()}
+function drawCharts(){drawOne("completionChart",document.getElementById("chartFilter")?.value||"all");drawOne("progressChart","all")}
+function showView(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));document.querySelectorAll(".nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));let btn=document.querySelector(`.nav button[data-view="${view}"]`);document.getElementById("crumb").textContent=btn?btn.textContent.trim():"Overview";document.getElementById("sidebar").classList.remove("open");setTimeout(drawCharts,50)}
+function openStudentDocs(id){showView("documents");document.getElementById("docSearch").value=id;renderDocs()}
+function openStudentDetails(id){
+  const s=student(id); if(!s){toast("Scholar record not found. Refresh the dashboard and try again.");return}
+  const z=summary(s), studentDocs=docs.filter(d=>d.studentId===s.id).sort((a,b)=>{const ca=item(a.code),cb=item(b.code);return (ca?.stage||"").localeCompare(cb?.stage||"")||(ca?.name||a.code).localeCompare(cb?.name||b.code)});
+  const admissionDocs=studentDocs.filter(d=>item(d.code)?.stage?.toLowerCase()==="admission");
+  const admissionStatus=admissionDocs.length?(admissionDocs.every(d=>["Approved","Not Required"].includes(d.status))?"Admission documents approved":admissionDocs.some(d=>["Submitted","Approved"].includes(d.status))?"Admission work started":"Admission documents pending"):"No admission checklist items";
+  document.getElementById("studentDetailsTitle").textContent=s.name+" · "+s.id;
+  document.getElementById("studentDetailsSubtitle").textContent="Complete scholar profile, uploaded work and document progress";
+  const profile=[['Student name',s.name],['Student ID',s.id],['Department',s.department],['Supervisor',s.supervisor||'Unassigned'],['Research title',s.title||'Not specified'],['Current stage',s.stage||'Admission'],['Next review',s.review||'Not set'],['Admission status',admissionStatus]];
+  const rows=studentDocs.map(d=>{const c=item(d.code)||{},staffForWork=attachments.filter(a=>a.studentId===s.id&&a.code===d.code),studentFile=d.file?`<div><small>Scholar</small><br><a class="detail-file" href="${esc(d.file)}" target="_blank" rel="noopener">Open submitted file ↗</a></div>`:'<div><small style="color:#9aa2b2">No scholar file</small></div>',staffLinks=staffForWork.map(a=>`<div style="margin-top:5px"><small>${esc(a.uploaded_by_role)} · ${esc(a.uploaded_by_name)}</small><br><a class="detail-file" href="/uploads/${encodeURIComponent(a.stored_name)}" target="_blank" rel="noopener">${esc(a.original_name)} ↗</a></div>`).join('');const file=studentFile+staffLinks;return `<tr><td><b>${esc(c.name||d.code)}</b><div style="font-size:9px;color:#9aa2b2;margin-top:3px">${esc(d.code)}</div></td><td>${esc(c.stage||'—')}</td><td><span class="pill ${statusClass(d.status)}">${esc(d.status||'Pending')}</span></td><td>${esc(d.submitted||'—')}</td><td>${esc(d.due||'—')}</td><td>${file}</td><td>${esc(d.remarks||'—')}</td></tr>`}).join('');
+  const staffFiles=attachments.filter(a=>a.studentId===s.id);
+  const groupedFiles=staffFiles.map(a=>{const c=item(a.code)||{};return `<div class="notification"><div class="kpiicon ib">↥</div><div style="flex:1"><b>${esc(c.name||a.code)} · ${esc(a.original_name)}</b><p>${esc(a.uploaded_by_name)} (${esc(a.uploaded_by_role)}) attached this file on ${esc(a.created_at||'recently')}.</p><a class="detail-file" href="/uploads/${encodeURIComponent(a.stored_name)}" target="_blank" rel="noopener">Open attached file ↗</a></div></div>`}).join('');
+  document.getElementById("studentDetailsContent").innerHTML=`<div class="detail-kpis"><div class="detail-kpi"><small>Work completed/submitted</small><b>${z.done} / ${z.n}</b></div><div class="detail-kpi"><small>Completion</small><b>${z.pct}%</b></div><div class="detail-kpi"><small>Pending items</small><b>${z.pending}</b></div><div class="detail-kpi"><small>Scholar / staff files</small><b>${studentDocs.filter(d=>d.file).length} / ${staffFiles.length}</b></div></div><div class="detail-section"><h3>Scholar details</h3><div class="detail-profile">${profile.map(([label,value])=>`<div class="detail-field"><small>${esc(label)}</small><b>${esc(value||'—')}</b></div>`).join('')}</div></div><div class="detail-section"><h3>All work and document records</h3><p style="font-size:10px;color:var(--muted);margin:-4px 0 10px">Scholar-submitted files remain separate from files attached by staff.</p><div class="tablewrap"><table class="detail-docs"><thead><tr><th>Work / document</th><th>Stage</th><th>Status</th><th>Submitted</th><th>Due date</th><th>Scholar-uploaded file</th><th>Remarks</th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">No work records found for this scholar.</td></tr>'}</tbody></table></div></div><div class="detail-section"><h3>Files attached by supervisor / admin</h3><div class="notification-list">${groupedFiles||'<p style="font-size:11px;color:var(--muted)">No staff attachments yet.</p>'}</div></div>`;
+  const role=document.getElementById('userRoleLabel').textContent,section=document.getElementById('staffAttachmentSection');
+  section.style.display=(role==='Supervisor'||role==='Administrator')?'block':'none';
+  const form=document.getElementById('staffAttachmentForm');form.elements.student_id.value=s.id;
+  document.getElementById('staffAttachmentCode').innerHTML=studentDocs.map(d=>{const c=item(d.code)||{};return `<option value="${esc(d.code)}">${esc(c.name||d.code)} (${esc(c.stage||'')})</option>`}).join('');
+  openModal("studentDetailsModal");
+}
+function editDoc(key){let d=docs.find(x=>x.key===key);if(!d)return;let c=item(d.code),s=student(d.studentId),f=document.getElementById("docForm");f.elements.key.value=key;document.getElementById("docModalTitle").textContent=(c?.name||d.code)+" · "+(s?.name||d.studentId);f.elements.status.value=d.status;f.elements.due.value=d.due||"";f.elements.submitted.value=d.submitted||"";f.elements.file.value=d.file||"";f.elements.remarks.value=d.remarks||"";document.getElementById("docModal").classList.add("show")}
+function toggleRequired(code){let c=item(code);if(!c)return;c.required=!c.required;save();render();toast("Checklist requirement updated.")}
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+document.querySelectorAll(".nav button[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".modalback").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+document.getElementById("addStudentBtn").onclick=document.getElementById("addStudentBtn2").onclick=()=>{let f=document.getElementById("studentForm");f.reset();f.elements.original_id.value="";f.elements.id.disabled=false;document.getElementById("studentModalTitle").textContent="Add a scholar";document.getElementById("saveStudentButton").textContent="Create scholar";openModal("studentModal")};
+function editStudent(id){let s=student(id);if(!s)return;let f=document.getElementById("studentForm");f.reset();f.elements.original_id.value=s.id;f.elements.id.value=s.id;f.elements.id.disabled=false;f.elements.name.value=s.name||"";f.elements.department.value=s.department||"Other";f.elements.supervisor.value=s.supervisor||"";f.elements.title.value=s.title||"";f.elements.stage.value=s.stage||"Admission";f.elements.review.value=s.review||"";document.getElementById("studentModalTitle").textContent="Edit scholar details";document.getElementById("saveStudentButton").textContent="Save changes";openModal("studentModal")}
+document.getElementById("studentForm").addEventListener("submit",async e=>{e.preventDefault();let f=e.target,d=new FormData(f),originalId=d.get("original_id").trim(),studentData={id:d.get("id").trim(),name:d.get("name").trim(),department:d.get("department"),supervisor:d.get("supervisor").trim(),title:d.get("title").trim(),stage:d.get("stage"),review:d.get("review")};try{let r=await fetch(originalId?"/api/students/"+encodeURIComponent(originalId):"/api/students",{method:originalId?"PUT":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(studentData)});let result=await r.json();if(!r.ok||!result.ok){toast(result.error||(originalId?"Could not update scholar.":"Could not create scholar."));return}await refreshPortalData();if(document.getElementById("userRoleLabel").textContent==="Administrator")await loadStudentLoginManagement();addActivity(originalId?"Scholar updated":"New scholar added",result.student.name+(originalId?" was updated in the database.":" was saved to the database."),"♙","ib");render();closeModal("studentModal");f.reset();toast(originalId?"Scholar name and details saved.":"Scholar saved to the server with a new document checklist.");}catch(err){toast("Could not save scholar. Check that Flask is running.");}});
+document.getElementById('staffAttachmentForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,file=document.getElementById('staffAttachmentFile').files[0];if(!file){toast('Choose a file first.');return}const fd=new FormData();fd.append('document',file);fd.append('student_id',f.elements.student_id.value);fd.append('code',f.elements.code.value);try{const r=await fetch('/api/staff-attachment',{method:'POST',body:fd}),data=await r.json();if(!r.ok||!data.ok){toast(data.error||'Could not attach file.');return}await refreshPortalData();openStudentDetails(f.elements.student_id.value);toast('File attached separately. The scholar will see a notification.');}catch(err){toast('Upload failed. Check that Flask is running.')}});
+document.getElementById("docForm").addEventListener("submit",async e=>{e.preventDefault();let f=e.target,d=docs.find(x=>x.key===f.elements.key.value);if(!d)return;let uploadInput=document.getElementById("documentUpload"),file=uploadInput.files[0];if(file){let formData=new FormData();formData.append("document",file);formData.append("key",d.key);try{let response=await fetch("/api/upload",{method:"POST",body:formData});let result=await response.json();if(!response.ok||!result.ok){toast(result.error||"Upload failed.");return}f.elements.file.value=result.url;}catch(err){toast("Could not upload file. Check that Flask is running.");return}}let old=d.status;d.status=f.elements.status.value;d.due=f.elements.due.value;d.submitted=f.elements.submitted.value||(completed(d)&&old==="Pending"?new Date().toISOString().slice(0,10):d.submitted);d.file=f.elements.file.value;d.remarks=f.elements.remarks.value;try{let sr=await fetch("/api/document-update",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});let saved=await sr.json();if(!sr.ok||!saved.ok){toast(saved.error||"Could not save document record.");await refreshPortalData();return}}catch(err){toast("Could not save record to the server.");return}addActivity("Document status updated",(item(d.code)?.name||d.code)+" · "+(student(d.studentId)?.name||d.studentId)+" is now "+d.status,"✓","ig");save();render();closeModal("docModal");f.reset();toast(file?"Document uploaded and record saved.":"Document record saved.")});
+document.getElementById("addChecklistBtn").onclick=()=>openModal("checkModal");
+document.getElementById("checkForm").addEventListener("submit",e=>{e.preventDefault();let f=e.target,d=new FormData(f),code=d.get("code").trim();if(checklist.some(c=>c.code.toLowerCase()===code.toLowerCase())){toast("That document code already exists.");return}let c={code,name:d.get("name").trim(),stage:d.get("stage").trim(),required:d.get("required")==="true"};checklist.push(c);students.forEach(s=>docs.push({key:s.id+"_"+code,studentId:s.id,code,status:"Pending",due:"",submitted:"",file:"",remarks:""}));addActivity("Checklist updated",c.name+" added to the configurable template.","▤","ib");save();render();closeModal("checkModal");f.reset();toast("Checklist item added for all scholars.");});
+document.getElementById("studentSearch").addEventListener("input",()=>renderStudents("studentRows",document.getElementById("studentSearch").value,document.getElementById("deptFilter").value));
+document.getElementById("deptFilter").addEventListener("change",()=>renderStudents("studentRows",document.getElementById("studentSearch").value,document.getElementById("deptFilter").value));
+document.getElementById("studentSearch2").addEventListener("input",()=>renderStudents("studentRows2",document.getElementById("studentSearch2").value,document.getElementById("deptFilter2").value));
+document.getElementById("deptFilter2").addEventListener("change",()=>renderStudents("studentRows2",document.getElementById("studentSearch2").value,document.getElementById("deptFilter2").value));
+document.getElementById("docSearch").addEventListener("input",renderDocs);document.getElementById("statusFilter").addEventListener("change",renderDocs);
+document.getElementById("alertSearch").addEventListener("input",renderAlerts);document.getElementById("alertType").addEventListener("change",renderAlerts);
+document.getElementById("chartFilter").addEventListener("change",drawCharts);
+document.getElementById("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){let q=e.target.value.trim();showView("students");document.getElementById("studentSearch2").value=q;renderStudents("studentRows2",q,document.getElementById("deptFilter2").value)}});
+document.getElementById("notificationBtn").onclick=()=>showView("alerts");
+document.getElementById("reviewAlertsBtn").onclick=()=>showView("alerts");
+document.getElementById("viewAlertsBtn").onclick=()=>showView("alerts");
+document.getElementById("viewDocsBtn").onclick=()=>showView("documents");
+document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("exportBtn").onclick=exportStudents;document.getElementById("exportDocsBtn").onclick=exportDocs;document.getElementById("progressExport").onclick=exportStudents;document.getElementById("alertsExport").onclick=exportAlerts;document.getElementById("checklistExport").onclick=()=>download("scholara_checklist.csv",csv(checklist));
+document.getElementById("downloadSummary").onclick=exportStudents;document.getElementById("downloadPending").onclick=exportAlerts;document.getElementById("downloadChecklist").onclick=()=>download("scholara_checklist.csv",csv(checklist));
+document.getElementById("generateReportBtn").onclick=()=>{let sums=students.map(s=>({...s,...summary(s)}));let text="MIT-WPU Ph.D. RESEARCH PORTAL — SYSTEM PROGRESS REPORT\nGenerated: "+new Date().toLocaleString()+"\n\n"+sums.map(s=>`${s.id} | ${s.name} | ${s.department} | ${s.stage} | ${s.pct}% complete | ${s.pending} pending`).join("\n")+"\n\nPending items: "+alerts().length+"\n\nPrototype only; validate university requirements before operational use.";download("scholara_system_report.txt",text,"text/plain;charset=utf-8");toast("System report generated and downloaded.")};
+document.getElementById("helpBtn").onclick=()=>alert("MIT-WPU Ph.D. Research Portal is an independent educational prototype using local Flask authentication and SQLite. Student Login IDs are assigned by an administrator under Checklist settings. Do not enter confidential student records or deploy publicly without a security review.");
+window.addEventListener("resize",()=>drawCharts());
+let selectedRole="Student";
+function updateLoginIdentifier(){let lab=document.getElementById("loginIdentifierLabel"),inp=document.getElementById("loginEmail");if(selectedRole==="Student"){lab.textContent="Student Login ID";inp.type="text";inp.placeholder="e.g. PHD410"}else{lab.textContent="University email";inp.type="email";inp.placeholder="you@example.com"}}
+document.querySelectorAll(".role-option").forEach(btn=>btn.addEventListener("click",()=>{selectedRole=btn.dataset.role;document.querySelectorAll(".role-option").forEach(b=>b.classList.toggle("selected",b===btn));document.getElementById("loginError").style.display="none";updateLoginIdentifier()}));
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();let identifier=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;let err=document.getElementById("loginError");err.style.display="none";try{let r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier,password,role:selectedRole})});let data=await r.json();if(!r.ok||!data.ok){err.textContent=data.error||"Sign-in failed.";err.style.display="block";return}startDemoSession(data.role,data.email,data)}catch(ex){err.textContent="Cannot reach the server. Start the Flask app and try again.";err.style.display="block"}});
+async function refreshPortalData(){let r=await fetch("/api/portal-data");let data=await r.json();if(!r.ok||!data.ok)throw new Error(data.error||"Could not load records");students=data.students||[];docs=data.docs||[];attachments=data.attachments||[];renderStaffNotifications();localStorage.removeItem("scholara_students");localStorage.removeItem("scholara_docs");render();}
+async function startDemoSession(role,email,loginData={}){if(role==="Student"&&!loginData.student_id){try{let mr=await fetch("/api/me"),md=await mr.json();loginData={...loginData,...md}}catch(e){}}document.getElementById("loginScreen").style.display="none";document.getElementById("mainApp").classList.add("authenticated");document.getElementById("userRoleLabel").textContent=role;let display=role==="Student"?`${loginData.student_name||"Student"} · ${loginData.student_id||loginData.login_id||""}`:email;document.getElementById("userEmailLabel").textContent=display;document.getElementById("userAvatar").textContent=initials(role==="Student"?(loginData.student_name||loginData.student_id):email.split("@")[0]);let heading=document.querySelector("#view-overview .pagehead h1");if(heading)heading.innerHTML=role==="Student"?`Welcome, ${esc(loginData.student_name||"Scholar")} <span style="font-size:17px;color:#6579f3">· ${esc(loginData.student_id||loginData.login_id||"")}</span>`:"Good afternoon, "+esc(role)+" <span style=\"font-size:24px\">✦</span>";applyRoleView(role);let manager=document.getElementById("adminLoginManagement");if(manager)manager.style.display=role==="Administrator"?"block":"none";try{await refreshPortalData();if(role==="Administrator")await loadStudentLoginManagement()}catch(err){toast("Could not load your records. Please sign in again.");console.error(err)}setTimeout(drawCharts,100)}
+function applyRoleView(role){
+  const allowed = role === "Administrator"
+    ? ["overview","students","documents","progress","reports","alerts","settings"]
+    : role === "Supervisor"
+      ? ["overview","students","documents","progress","reports","alerts"]
+      : ["overview","documents","progress"];
+  document.querySelectorAll(".nav button[data-view]").forEach(b => {
+    b.style.display = allowed.includes(b.dataset.view) ? "flex" : "none";
+  });
+  document.querySelectorAll("#addStudentBtn,#addStudentBtn2,#addChecklistBtn").forEach(b => {
+    if (b) b.style.display = role === "Administrator" && b.id !== "addChecklistBtn" ? "" : "none";
+  });
+  const scholarUploadField=document.getElementById("documentUpload")?.closest(".field");
+  if(scholarUploadField) scholarUploadField.style.display=role==="Student"?"block":"none";
+  const title = document.querySelector("#view-overview .pagehead h1");
+  const eyebrow = document.querySelector("#view-overview .eyebrow");
+  const subtitle = document.querySelector("#view-overview .pagehead p");
+  const bannerTitle = document.querySelector("#view-overview .banner h2");
+  const bannerText = document.querySelector("#view-overview .banner p");
+  const kpiHeads = [...document.querySelectorAll("#view-overview .kpi .kpihead")];
+  const kpiSubs = [...document.querySelectorAll("#view-overview .kpi .kpisub")];
+  const actions = document.querySelector("#view-overview .pagehead .actions");
+  const bannerButton = document.getElementById("reviewAlertsBtn");
+  if (role === "Student") {
+    eyebrow.textContent = "STUDENT WORKSPACE";
+    title.innerHTML = 'Your research journey <span style="font-size:24px">✦</span>';
+    subtitle.textContent = "A focused space for your document checklist and research milestones.";
+    bannerTitle.textContent = "Your milestones. Your documents. One clear view.";
+    bannerText.textContent = "Check submission status and keep track of your next research steps.";
+    if (actions) actions.style.display = "none";
+    if (bannerButton) bannerButton.style.display = "none";
+    const names = ["Checklist items", "Completion snapshot", "Items to review", "Upcoming milestones"];
+    const notes = ["In the demo checklist", "Sample workspace figures", "Check your document statuses", "Dates entered in the demo"];
+    kpiHeads.forEach((el,i)=>{if(names[i])el.childNodes[0].textContent=names[i]+" ";});
+    kpiSubs.forEach((el,i)=>{if(notes[i])el.textContent=notes[i];});
+  } else if (role === "Supervisor") {
+    eyebrow.textContent = "SUPERVISOR WORKSPACE";
+    title.innerHTML = 'Research oversight <span style="font-size:24px">✦</span>';
+    subtitle.textContent = "Review scholar progress, documentation status, and upcoming actions.";
+    bannerTitle.textContent = "Guide research progress with clarity.";
+    bannerText.textContent = "Use the scholar and document views to review the sample research workflow.";
+    if (actions) actions.style.display = "none";
+  } else {
+    eyebrow.textContent = "RESEARCH ADMINISTRATION";
+    title.innerHTML = 'Administration overview <span style="font-size:24px">✦</span>';
+    subtitle.textContent = "Manage scholar records, requirements, documents, and reporting.";
+    bannerTitle.textContent = "Every milestone. Every document. One clear view.";
+    bannerText.textContent = "Manage the documentation workflow across the demo workspace.";
+  }
+  // Return users to a view their role is allowed to see after login.
+  showView("overview");
+}
+async function loadStudentLoginManagement(){try{let [sr,ur]=await Promise.all([fetch("/api/portal-data"),fetch("/api/admin/users")]);let sd=await sr.json(),users=await ur.json();let sel=document.getElementById("credentialStudentSelect");sel.innerHTML='<option value="">Choose a scholar</option>'+(sd.students||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`).join("");let rows=document.getElementById("studentLoginRows");rows.innerHTML=Array.isArray(users)?users.filter(u=>u.role==="Student").map(u=>`<tr><td>${esc(u.student_name||"—")}</td><td>${esc(u.student_id||"—")}</td><td>${esc(u.login_id||"Not assigned")}</td><td>${u.active?'<span class="pill pgreen">Active</span>':'<span class="pill pred">Inactive</span>'}</td></tr>`).join(""):'<tr><td colspan="4">Could not load accounts.</td></tr>';if(!rows.innerHTML)rows.innerHTML='<tr><td colspan="4" class="empty">No student accounts yet. Assign one above.</td></tr>';}catch(e){document.getElementById("credentialMessage").textContent="Could not load student accounts."}}
+document.getElementById("studentLoginForm").addEventListener("submit",async e=>{e.preventDefault();let f=e.target,d=new FormData(f),msg=document.getElementById("credentialMessage");msg.textContent="Saving account…";try{let r=await fetch("/api/admin/student-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_id:d.get("student_id"),login_id:d.get("login_id"),password:d.get("password")})});let result=await r.json();if(!r.ok||!result.ok){msg.textContent=result.error||"Could not assign login.";return}msg.textContent=`Login assigned to ${result.student_name} (${result.student_id}). Login ID: ${result.login_id}. Share the password securely.`;f.elements.password.value="";await loadStudentLoginManagement();toast("Student login assigned successfully.");}catch(err){msg.textContent="Could not reach the server. Check that Flask is running."}});
+document.getElementById("signOutBtn").addEventListener("click",async()=>{try{await fetch("/api/logout",{method:"POST"})}catch(e){}document.getElementById("mainApp").classList.remove("authenticated");document.getElementById("loginScreen").style.display="grid";document.getElementById("loginForm").reset();selectedRole="Student";document.querySelectorAll(".role-option").forEach(b=>b.classList.toggle("selected",b.dataset.role==="Student"));updateLoginIdentifier()});
+const SERVER_USER={% if user_email and user_role %}{email:{{ user_email|tojson }},role:{{ user_role|tojson }}}{% else %}null{% endif %};
+if(SERVER_USER)startDemoSession(SERVER_USER.role,SERVER_USER.email);
+updateLoginIdentifier();
+
+/* Delegated tooltips: also work for dashboard elements rendered after login. */
+(function () {
+  if (window.__portalInfoTooltipsInstalled) return;
+  window.__portalInfoTooltipsInstalled = true;
+  const tip = document.createElement('div');
+  tip.id = 'portalInfoTooltip'; tip.setAttribute('role','tooltip'); tip.setAttribute('aria-hidden','true');
+  document.body.appendChild(tip);
+  let active = null, timer = null;
+  const tidy = v => (v || '').replace(/\s+/g,' ').trim();
+  const shorten = (v,n=105) => v.length > n ? v.slice(0,n-1).trim() + '…' : v;
+  function labelFor(el) {
+    const explicit = tidy(el.getAttribute('data-tooltip') || el.getAttribute('data-bs-title') || el.getAttribute('title') || el.getAttribute('aria-label'));
+    if (explicit) return {title:explicit, detail:'More information about this item.'};
+    const tag = el.tagName ? el.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') {
+      let label = '';
+      if (el.id) { const l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]'); if (l) label = tidy(l.textContent); }
+      if (!label) { const l = el.closest('label'); if (l) label = tidy(l.textContent); }
+      label = label || tidy(el.getAttribute('placeholder')) || tidy(el.getAttribute('name')).replace(/[_-]/g,' ');
+      if (!label && tag === 'select') label = 'Choose an option';
+      let detail = tag === 'select' ? 'Choose the relevant option.' : (el.type === 'file' ? 'Choose a file to upload.' : el.type === 'password' ? 'Enter your password securely.' : 'Enter or update this information.');
+      if (tag === 'select' && el.selectedIndex >= 0) detail = 'Current selection: ' + tidy(el.options[el.selectedIndex].textContent) + '.';
+      else if (el.getAttribute('placeholder')) detail = 'Hint: ' + tidy(el.getAttribute('placeholder'));
+      return {title:label || 'Form field', detail};
+    }
+    const own = tidy(el.innerText || el.textContent || el.getAttribute('alt') || el.getAttribute('name'));
+    const parentHeading = el.closest('section, article, .card, .panel, .stat-card, .dashboard-card, .modal, .tab-pane');
+    const headingEl = parentHeading && parentHeading.querySelector('h1,h2,h3,h4,h5,[class*="title"],[class*="heading"]');
+    const sectionName = headingEl ? tidy(headingEl.textContent) : '';
+    if (el.matches('button,a,[role="button"],[role="tab"],.nav-link,.tab,.tab-btn,.role-option,.iconbtn,.more,[data-view]')) {
+      const title = shorten(own || tidy(el.getAttribute('aria-label')) || 'Interactive control', 72);
+      const detail = /approve/i.test(title) ? 'Approve this submission or work item.' : /reject|return/i.test(title) ? 'Review or return this item for correction.' : /delete|remove/i.test(title) ? 'Remove this item. Check before confirming.' : /edit|update/i.test(title) ? 'Edit the selected information.' : /upload|attach/i.test(title) ? 'Add a document or attachment.' : /search|filter/i.test(title) ? 'Find or narrow down the displayed records.' : /logout|sign out/i.test(title) ? 'End the current session.' : /dashboard|overview/i.test(title) ? 'Open this dashboard view.' : 'Click to open or use this option.';
+      return {title,detail};
+    }
+    if (el.matches('th,td,tr,[role="row"],[role="cell"]')) {
+      const text = shorten(own, 90);
+      if (text) return {title:text, detail:sectionName ? 'Record in ' + sectionName + '.' : 'Information in this table.'};
+    }
+    if (el.matches('canvas,svg rect,svg path,svg circle,svg g,[class*="bar"],[data-chart-point]')) {
+      const data = tidy(el.getAttribute('aria-label') || el.getAttribute('data-label') || el.getAttribute('data-name') || el.getAttribute('data-student-name') || el.getAttribute('title'));
+      const studentId = tidy(el.getAttribute('data-student-id') || el.getAttribute('data-id'));
+      const title = data || shorten(own,72) || sectionName || 'Chart item';
+      return {title, detail:studentId ? 'Student ID: ' + studentId : (sectionName ? 'Data shown in ' + sectionName + '.' : 'Hover over a chart item to inspect its data.')};
+    }
+    if (el.matches('h1,h2,h3,h4,h5,h6,.stat-card,.metric-card,.summary-card,.card,.panel,.notification,.badge,[class*="status"],label')) {
+      const title = shorten(own, 78);
+      if (!title) return null;
+      let detail = sectionName && sectionName !== title ? 'Part of ' + sectionName + '.' : 'Portal information and status.';
+      if (/pending/i.test(title)) detail = 'Items awaiting review or action.';
+      else if (/approved/i.test(title)) detail = 'Items that have been approved.';
+      else if (/completion|progress/i.test(title)) detail = 'Shows progress toward completing required work.';
+      else if (/document|submission|upload/i.test(title)) detail = 'Related to scholar documents and submissions.';
+      else if (/scholar|student/i.test(title)) detail = 'Information about a Ph.D. scholar.';
+      return {title,detail};
+    }
+    if (el.matches('[data-tooltip]')) return {title:tidy(el.getAttribute('data-tooltip')), detail:'Additional details for this item.'};
+    return null;
+  }
+  function show(el, evt) {
+    const info = labelFor(el); if (!info || (!info.title && !info.detail)) return false;
+    active = el;
+    tip.innerHTML = '<span class="pit-title"></span><span class="pit-detail"></span>';
+    tip.querySelector('.pit-title').textContent = info.title || 'Details';
+    tip.querySelector('.pit-detail').textContent = info.detail || '';
+    tip.style.display = 'block'; tip.setAttribute('aria-hidden','false');
+    const r = el.getBoundingClientRect();
+    const x0 = evt && Number.isFinite(evt.clientX) ? evt.clientX + 12 : r.left + Math.min(r.width/2, 30);
+    const x = Math.max(8, Math.min(x0, window.innerWidth - Math.min(tip.offsetWidth, 300) - 8));
+    let y = (evt && Number.isFinite(evt.clientY) ? evt.clientY + 14 : r.bottom + 8);
+    if (y + tip.offsetHeight > window.innerHeight - 8) y = Math.max(8, r.top - tip.offsetHeight - 8);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    requestAnimationFrame(() => tip.classList.add('show'));
+    return true;
+  }
+  function hide() { clearTimeout(timer); active = null; tip.classList.remove('show'); tip.setAttribute('aria-hidden','true'); window.setTimeout(()=>{ if(!active) tip.style.display='none'; },160); }
+  const selector = 'button,a,input,select,textarea,[role="button"],[role="tab"],[role="row"],[role="cell"],.nav-link,.tab,.tab-btn,.role-option,.iconbtn,.more,[data-view],th,td,tr,h1,h2,h3,h4,h5,h6,.stat-card,.metric-card,.summary-card,.card,.panel,.notification,.badge,[class*="status"],label,canvas,svg rect,svg path,svg circle,svg g,[class*="bar"],[data-chart-point]';
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest && e.target.closest(selector);
+    if (!el || el === tip || tip.contains(el) || el.closest('#portalInfoTooltip')) return;
+    // Keep existing purpose-built chart tooltips in charge if present.
+    if (el.closest('[data-native-tooltip="true"]')) return;
+    clearTimeout(timer); timer = setTimeout(()=>show(el,e), 320);
+  }, true);
+  document.addEventListener('mouseout', e => { if (active && e.target.closest && e.target.closest(selector) === active && (!e.relatedTarget || !active.contains(e.relatedTarget))) hide(); }, true);
+  document.addEventListener('focusin', e => { const el=e.target.closest && e.target.closest('button,a,input,select,textarea,[role="button"],[role="tab"],.nav-link,.tab,.tab-btn,.role-option'); if(el) show(el,null); });
+  document.addEventListener('focusout', hide);
+  window.addEventListener('scroll', hide, true); window.addEventListener('resize', hide);
+})();
+
+</script>
+</body>
+</html>
